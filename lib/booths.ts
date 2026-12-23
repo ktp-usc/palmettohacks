@@ -31,6 +31,21 @@ export const SHOPS = [
 
 export const BOOTHS: Booth[] = [
   ...SHOPS,
-  ...row(-1, [150, -400, -1850, -2400, -2950, -3500, -4050, -4600]),
-  ...row(1, [-200, -750, -2200, -2750, -3300, -3850, -4400]),
+  // Few on purpose: every booth is drawn for the whole walk.
+  ...row(-1, [150, -400, -1850, -2600, -3300]),
+  ...row(1, [-200, -750, -2200, -2950, -3700]),
 ];
+
+// The row behind the booths, so turning to a stall shows more market instead of bare ground.
+export const BACK_AISLE = 1040; // distance from the middle of the street
+export type BackItem = { side: -1 | 1; z: number; kind: "tent" | "truck" | "palm"; variant: number };
+
+const PATTERN = ["truck", "palm", "tent", "palm", "tent"] as const;
+const backRow = (side: -1 | 1): BackItem[] =>
+  Array.from({ length: 10 }, (_, i) => {
+    // The offset lines a truck up beside each stop, where the camera can see past the booth.
+    const n = i + (side > 0 ? 4 : 0);
+    return { side, z: (side < 0 ? 1150 : 1190) - i * 420, kind: PATTERN[n % PATTERN.length], variant: Math.floor(n / PATTERN.length) + (side > 0 ? 1 : 0) };
+  });
+
+export const BACK_ROW: BackItem[] = [...backRow(-1), ...backRow(1)];

@@ -11,10 +11,10 @@ export const STOPS = [
   { id: "register", label: "Register" },
 ] as const;
 
-type Walk = { stop: number; lift: number; trail: boolean; still: boolean; set: (w: Partial<Pick<Walk, "stop" | "lift" | "trail" | "still">>) => void };
+type Walk = { stop: number; lift: number; trail: boolean; set: (w: Partial<Pick<Walk, "stop" | "lift" | "trail">>) => void };
 
 // `lift` is how many px of footer are on screen, so the trail can sit above it.
-export const useWalk = create<Walk>((set) => ({ stop: 0, lift: 0, trail: false, still: false, set }));
+export const useWalk = create<Walk>((set) => ({ stop: 0, lift: 0, trail: false, set }));
 
 export const isDesktop = () => window.matchMedia("(min-width: 768px)").matches;
 

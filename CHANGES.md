@@ -41,3 +41,6 @@
 - Replaces the generated-SVG stalls above: booths are now rectangular CSS boxes with full side walls (components/street/booth.tsx, layout and colours in lib/booths.ts). The generator, its source SVG and stall art were removed.
 - Order down the street: About, Sponsors, filler booths, Organizer, FAQ, so the camera only moves forward.
 - Walk: one continuous move that turns 63.4 degrees, leaving the booth square to the camera, with a shorter focal length at the stop so the whole front fits.
+- Second market row behind the booths (tents, food trucks, palmettos under light strings; components/street/market-back.tsx, placement in lib/booths.ts) and a lit entrance gate at the end of the street.
+- Lag fix: the whole street is mounted once (no adding booths per stop, which froze frames for 170-265 ms at 4x CPU throttle) and has fewer filler booths and back-row items.
+- The small palmettos are drawn after the palmetto on the South Carolina flag.

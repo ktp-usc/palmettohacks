@@ -12,8 +12,8 @@ const TOP = -290;
 const FLOOR = 270;
 const COUNTER = 74;
 
-const face = "absolute left-0 top-0 origin-top-left";
-const flat = (x: number, y: number, z: number, width: number, height: number, turn = "", style?: CSSProperties) => ({
+export const face = "absolute left-0 top-0 origin-top-left";
+export const flat = (x: number, y: number, z: number, width: number, height: number, turn = "", style?: CSSProperties) => ({
   width,
   height,
   transform: `translate3d(${x}px,${y}px,${z}px) ${turn}`,

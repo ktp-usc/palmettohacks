@@ -84,7 +84,7 @@ export function WalkEngine() {
 
       const st = useWalk.getState();
       const trail = p > INTRO * 0.9;
-      if (st.stop !== f.stop || st.trail !== trail || st.still !== calm) st.set({ stop: f.stop, trail, still: calm });
+      if (st.stop !== f.stop || st.trail !== trail) st.set({ stop: f.stop, trail });
     };
 
     const frame = () => {

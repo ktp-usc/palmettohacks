@@ -1,10 +1,10 @@
 "use client";
 
 import { MarketBooth } from "@/components/street/booth";
-import { BOOTHS } from "@/lib/booths";
+import { BackRowItem, EntranceGate } from "@/components/street/market-back";
+import { BACK_ROW, BOOTHS } from "@/lib/booths";
 import { STRIPS, type Layer } from "@/lib/street-art";
-import { useWalk } from "@/lib/walk";
-import { eyeOf, openPose, startPose, STOP_COUNT } from "@/lib/walk-timeline";
+import { eyeOf, startPose } from "@/lib/walk-timeline";
 
 // The street in real 3D, in the Figma drawing's colours: booths, floor and light strings inside one camera group
 // (#walk-cam) that the walk engine moves. +x is right, +y is down, -z is further down the street.
@@ -29,21 +29,19 @@ function Strip({ name, x, y, w, h, D }: Layer) {
   );
 }
 
-// The eye positions the walk can reach from the active stop: the one before, this one and the next. Booths outside
-// that span are not mounted, so culling never depends on the exact scroll position (nothing pops mid-walk).
-const stopEye = (i: number) => eyeOf(i <= 0 ? startPose : openPose(Math.min(i, STOP_COUNT)));
-
+// The whole street is mounted once and never changes: adding booths as the walk went froze the page for a moment
+// at each stop.
 function Layers() {
-  // Reduced motion never moves the camera, so the scene is culled as if it stayed at the start.
-  const stop = useWalk((w) => (w.still ? 0 : w.stop));
-  const eyes = [stopEye(stop - 1), stopEye(stop), stopEye(stop + 1)];
-  const near = (z: number) => z < Math.max(...eyes) + 300 && z > Math.min(...eyes) - 4500;
   return (
     <>
-      {BOOTHS.filter((b) => near(b.z)).map((b) => (
+      {BOOTHS.map((b) => (
         <MarketBooth key={`${b.side}${b.z}`} {...b} />
       ))}
-      {STRIPS.filter((l) => near(REF_EYE - l.D)).map((l) => (
+      {BACK_ROW.map((b) => (
+        <BackRowItem key={`${b.side}${b.z}`} {...b} />
+      ))}
+      <EntranceGate />
+      {STRIPS.map((l) => (
         <Strip key={l.name} {...l} />
       ))}
     </>
@@ -70,18 +68,18 @@ function Floor() {
           <div
             key={i}
             className="absolute origin-top bg-[#43366a]"
-            style={{ left: -1024, top: 0, width: 2048, height: SEGMENT, transform: `translate3d(0,${FLOOR}px,${z0}px) rotateX(-90deg)` }}
+            style={{ left: -1408, top: 0, width: 2816, height: SEGMENT, transform: `translate3d(0,${FLOOR}px,${z0}px) rotateX(-90deg)` }}
           >
             <div
               className="absolute inset-y-0"
               style={{
-                left: 640,
+                left: 1024,
                 width: 768,
                 background: `repeating-linear-gradient(90deg, transparent 0 47px, ${line} 47px 49px, transparent 49px 96px), linear-gradient(to bottom, #6a5590 ${tone(1800)}, #5a487d ${tone(600)}, #4b3b6b ${tone(-1500)}, #65457f ${tone(-6000)})`,
               }}
             />
             {ROWS.filter((z) => z <= z0 && z > z0 - SEGMENT).map((z) => (
-              <div key={z} className="absolute h-[3px] bg-[#fff6e41f]" style={{ left: 640, width: 768, top: z0 - z }} />
+              <div key={z} className="absolute h-[3px] bg-[#fff6e41f]" style={{ left: 1024, width: 768, top: z0 - z }} />
             ))}
           </div>
         );
