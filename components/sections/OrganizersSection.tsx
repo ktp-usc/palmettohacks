@@ -1,92 +1,72 @@
-import { Globe, Instagram, Linkedin, Mail } from "lucide-react";
-
-import { SectionBadge } from "@/components/ui/section-badge";
+import { ShopFront } from "@/components/ui/shop-front";
+import { contactEmail } from "@/lib/site";
 
 const contactLinks = [
-  { icon: Mail, label: "soktp@mailbox.sc.edu", href: "mailto:soktp@mailbox.sc.edu", external: false },
-  { icon: Globe, label: "ktpusc.com", href: "https://ktpusc.com", external: true },
-  { icon: Instagram, label: "@ktpusc", href: "https://www.instagram.com/ktpusc", external: true },
-  { icon: Linkedin, label: "KTP at USC", href: "https://www.linkedin.com/company/ktpusc", external: true },
+  { label: contactEmail, href: `mailto:${contactEmail}`, dot: "bg-coral", external: false },
+  { label: "ktpusc.com", href: "https://ktpusc.com", dot: "bg-teal", external: true },
+  { label: "@ktpusc", href: "https://www.instagram.com/ktpusc", dot: "bg-[#b04c6a]", external: true },
+  { label: "KTP at USC", href: "https://www.linkedin.com/company/ktpusc", dot: "bg-violet", external: true },
 ];
 
 const facts = [
   {
     title: "A professional technology fraternity",
-    description:
-      "Kappa Theta Pi is a co-ed organization built around technology, with chapters at universities across the country.",
+    description: "Kappa Theta Pi is a co-ed organization built around technology, with chapters at universities across the country.",
   },
   {
     title: "Professional Development Team",
-    description:
-      "Our Professional Development (PD) Team ensures our members excel in the workforce through workshops, events like this, and industry connections!",
+    description: "Our PD Team helps members excel in the workforce through workshops, events like this, and industry connections.",
   },
   {
     title: "Students running it end to end",
-    description:
-      "PalmettoHacks is planned and staffed by chapter members. The people checking you in are the people who built the event.",
+    description: "PalmettoHacks is planned and staffed by chapter members. The people checking you in are the people who built the event.",
   },
 ];
 
 export default function OrganizersSection() {
   return (
-    <section id="organizers" className="relative overflow-hidden px-4 py-24" style={{ background: "#07091a" }}>
-      <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-100 w-100 rounded-full"
-        style={{ background: "radial-gradient(ellipse, rgba(139,92,246,0.06) 0%, transparent 70%)", filter: "blur(60px)" }} />
-      <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 h-125 w-125 rounded-full"
-        style={{ background: "radial-gradient(ellipse, rgba(96,165,250,0.06) 0%, transparent 70%)", filter: "blur(60px)" }} />
-
-      <div className="relative mx-auto max-w-5xl">
-        {/* Identity */}
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
-          <SectionBadge>Organizers</SectionBadge>
-
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl font-black text-[#60a5fa]">
+    <ShopFront tone="organizer" title="Organizer" titleId="organizer-title" windowClassName="grid gap-6 md:grid-cols-2 md:gap-8">
+      <div>
+        <div className="flex items-center gap-5">
+          <div aria-hidden className="flex size-24 shrink-0 items-center justify-center rounded-2xl bg-cream font-display text-[28px] font-bold shadow-[0_3px_3px_#1a083338]">
             ΚΘΠ
           </div>
-
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Kappa Theta Pi
-            </h2>
-            <p className="mt-2 text-sm text-white/50">
-              PD Team · University of South Carolina
+            <h3 className="font-display text-[32px] font-bold leading-[1.1] sm:text-[34px]">Kappa Theta Pi</h3>
+            <p className="mt-2 text-sm leading-[19px]">
+              Professional Development Team
+              <br />
+              University of South Carolina
             </p>
           </div>
-
-          <p className="leading-relaxed text-white/60">
-            PalmettoHacks is organized by the Professional Development Team @ Kappa Theta
-            Pi. We&apos;re students at USC who wanted a hackathon here, so we built
-            one — and we answer every email that comes through the addresses below.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-3">
-            {contactLinks.map(({ icon: Icon, label, href, external }) => (
+        </div>
+        <p className="mt-5 leading-[25px]">
+          PalmettoHacks is organized by the Professional Development Team @ Kappa Theta Pi. We&apos;re students at USC who wanted a hackathon here,
+          so we built one, and we answer every email that comes through the addresses below.
+        </p>
+        <ul className="mt-6 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
+          {contactLinks.map((c) => (
+            <li key={c.label}>
               <a
-                key={label}
-                href={href}
-                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/60 transition hover:border-white/20 hover:text-white"
+                href={c.href}
+                {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="flex min-h-11 items-center gap-2.5 rounded-full bg-cream px-3.5 py-2 text-sm font-medium break-all drop-shadow-[0_3px_3px_#1a083338] outline-none transition-transform duration-150 ease-strong focus-visible:ring-2 focus-visible:ring-plum [@media(hover:hover)]:hover:-translate-y-0.5"
               >
-                <Icon className="h-4 w-4 text-[#60a5fa]" aria-hidden />
-                {label}
+                <span aria-hidden className={`size-3 shrink-0 rounded-full ${c.dot}`} />
+                {c.label}
               </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Facts */}
-        <div className="mt-16 grid gap-4 sm:grid-cols-3">
-          {facts.map(({ title, description }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-white/10 bg-white/3 p-6 transition hover:border-white/20 hover:bg-white/5"
-            >
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/50">{description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-    </section>
+      <ul className="flex flex-col gap-2.5">
+        {facts.map((f) => (
+          <li key={f.title} className="rounded-[14px] bg-cream p-5 drop-shadow-[0_3px_3px_#1a083338]">
+            <h4 className="font-display text-base font-semibold">{f.title}</h4>
+            <p className="mt-2 text-sm leading-[21px] text-plum/90">{f.description}</p>
+          </li>
+        ))}
+      </ul>
+    </ShopFront>
   );
 }

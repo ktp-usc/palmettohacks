@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="59" height="71.5272" viewBox="0 0 59 71.5272" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pin with person">
+<g id="Pin" filter="url(#filter0_d_0_40)">
+<path d="M29.5 3.5C17.5 3.5 7.5 12.5 7.5 24.5C7.5 39.5 29.5 59.5 29.5 59.5C29.5 59.5 51.5 39.5 51.5 24.5C51.5 12.5 41.5 3.5 29.5 3.5Z" fill="#E8564A" stroke-width="3" stroke="#FFF6E4"/>
+</g>
+<circle id="Head" cx="29.5" cy="19.5" r="6" fill="#FFF6E4"/>
+<path id="Shoulders" d="M18.5 39.5C18.5 31.5 23.5 27.5 29.5 27.5C35.5 27.5 40.5 31.5 40.5 39.5H18.5Z" fill="#FFF6E4"/>
+</g>
+<defs>
+<filter id="filter0_d_0_40" x="0" y="0" width="59" height="71.5272" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.03 0 0 0 0 0.2 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_40"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_40" result="shape"/>
+</filter>
+</defs>
+</svg>

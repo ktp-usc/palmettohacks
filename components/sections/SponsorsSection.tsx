@@ -1,114 +1,73 @@
-import { ArrowRight } from "lucide-react";
+"use client";
 
-import { SectionBadge } from "@/components/ui/section-badge";
-import { SponsorTile, type Sponsor } from "@/components/ui/sponsor-tile";
+import { useState } from "react";
 
-// `scale` equalises apparent lettering size; see the note on Sponsor.scale.
-const presenting: Sponsor = {
-  name: "Boyd Innovation Center",
-  href: "https://boydinnovation.org",
-  logo: "/logos/biclogo.png",
-  scale: 1.45,
-  // Supplied artwork is white + green, which would vanish on a light card.
-  darkSurface: true,
-};
+import { Button } from "@/components/ui/button";
+import { ShopFront } from "@/components/ui/shop-front";
+import { contactEmail } from "@/lib/site";
 
-const premier: Sponsor = {
-  name: "South Carolina Research Authority",
-  href: "https://www.scra.org",
-  logo: "/logos/SCRA.png",
-  scale: 1.6,
-};
+// Boyd Innovation Center is the only confirmed 2027 sponsor (reqs.md). Its description
+// copy has not been supplied, so the shop says only what is confirmed.
+const bic = { name: "Boyd Innovation Center", href: "https://boydinnovation.org", logo: "/logos/biclogo.png" };
 
-const majorSponsors: Sponsor[] = [
-  { name: "QNX", href: "https://blackberry.qnx.com", logo: "/logos/qnxlogo.png", scale: 1.15 },
-  {
-    name: "Blue Cross Blue Shield of South Carolina",
-    href: "https://www.southcarolinablues.com",
-    logo: "/logos/bcbslogo.png",
-    scale: 1.85,
-  },
-  {
-    name: "Faber Entrepreneurship Center",
-    href: "https://sc.edu/study/colleges_schools/moore/research_and_centers/centers/faber_entrepreneurship_center/",
-    logo: "/logos/faberlogo.png",
-    scale: 1.85,
-  },
-];
-
-const supportingSponsors: Sponsor[] = [
-  { name: "CVS Health", href: "https://www.cvshealth.com", logo: "/logos/cvslogo.svg", scale: 1.4 },
-  {
-    name: "Dominion Energy",
-    href: "https://www.dominionenergy.com",
-    logo: "/logos/dominionlogo.webp",
-    scale: 2.3,
-  },
-  { name: "Capgemini", href: "https://www.capgemini.com", logo: "/logos/capgeminilogo.png", scale: 1.45 },
-];
-
+/* eslint-disable @next/next/no-img-element */
 export default function SponsorsSection() {
-  return (
-    <section id="partners" className="relative overflow-hidden px-4 py-24" style={{ background: "#060810" }}>
-      {/* Background glow */}
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-150 w-200 -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: "radial-gradient(ellipse, rgba(96,165,250,0.05) 0%, transparent 70%)", filter: "blur(80px)" }} />
+  const [inside, setInside] = useState(false);
 
-      <div className="relative mx-auto max-w-5xl">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-          <SectionBadge>Our Partners</SectionBadge>
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Powered by Our <span className="text-[#60a5fa]">Sponsors</span>
-          </h2>
-          <p className="text-white/60">
-            PalmettoHacks is free because these teams pay for it. They&apos;ll be
-            on site with mentors, challenges, and people who are hiring.
-          </p>
-        </div>
-
-        <div className="mt-16 space-y-6">
-          {/* Presenting */}
-          <div className="mx-auto max-w-xl">
-            <SponsorTile sponsor={presenting} tier="presenting" />
-          </div>
-
-          {/* Premier */}
-          <div className="mx-auto max-w-lg">
-            <SponsorTile sponsor={premier} tier="premier" />
-          </div>
-
-          {/* Major */}
-          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-            {majorSponsors.map((s) => (
-              <SponsorTile key={s.name} sponsor={s} tier="major" />
-            ))}
-          </div>
-
-          {/* Supporting */}
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
-            {supportingSponsors.map((s) => (
-              <SponsorTile key={s.name} sponsor={s} tier="supporting" />
-            ))}
-          </div>
-        </div>
-
-        {/* Become a partner */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/3 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+  if (inside) {
+    return (
+      <ShopFront tone="sponsors" title={bic.name} titleId="sponsors-title" windowClassName="flex flex-col gap-6">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-10">
           <div>
-            <h3 className="font-semibold text-white">Interested in sponsoring?</h3>
-            <p className="mt-1 text-sm text-white/50">
-              Put your team in front of hundreds of student engineers at USC.
-            </p>
+            <div className="flex h-[130px] items-center justify-center rounded-xl bg-plum p-5">
+              <img src={bic.logo} alt={bic.name} className="max-h-full max-w-full object-contain" />
+            </div>
+            <span className="mt-5 inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Presenting sponsor</span>
           </div>
-          <a
-            href="mailto:soktp@mailbox.sc.edu"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#60a5fa]/30 bg-[#60a5fa]/10 px-5 py-2.5 text-sm font-medium text-[#60a5fa] transition hover:bg-[#60a5fa]/20"
-          >
-            Get in touch
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
+          <div>
+            <p className="text-[19px] leading-[30px]">Presenting sponsor of PalmettoHacks 2027.</p>
+            <Button asChild variant="marketDark" size="market" className="mt-6 w-fit py-3 text-[17px]">
+              <a href={bic.href} target="_blank" rel="noreferrer">
+                Visit boydinnovation.org
+              </a>
+            </Button>
+          </div>
+        </div>
+        <Button variant="marketOutlineDark" size="market" className="mt-auto w-fit py-[11px] text-[17px]" onClick={() => setInside(false)}>
+          Back to the street
+        </Button>
+      </ShopFront>
+    );
+  }
+
+  return (
+    <ShopFront tone="sponsors" title="Our sponsors" titleId="sponsors-title">
+      <p className="max-w-[836px] text-[17px] leading-[26px]">
+        PalmettoHacks is free because these teams pay for it. They&apos;ll be on site with mentors, challenges, and people who are hiring.
+      </p>
+      <div className="mt-3 grid gap-5 md:grid-cols-2 md:gap-7">
+        <div className="overflow-hidden rounded-[18px] bg-cream shadow-[0_0_22px_#f2c14e8c,0_14px_22px_#1a083361]">
+          <div aria-hidden className="h-[30px]" style={{ background: "repeating-linear-gradient(90deg, var(--coral) 0 12.5%, var(--mustard) 12.5% 25%)" }} />
+          <div className="p-10 pt-7">
+            <div className="flex h-24 items-center justify-center rounded-xl bg-plum p-4">
+              <img src={bic.logo} alt="" className="max-h-full max-w-full object-contain" />
+            </div>
+            <span className="mt-[18px] inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Presenting sponsor</span>
+            <h3 className="mt-1.5 font-display text-[28px] font-bold leading-tight">{bic.name}</h3>
+            <Button variant="market" size="market" className="mt-3" onClick={() => setInside(true)}>
+              Step inside
+              <img alt="" src="/market/chevron.svg" className="h-3 w-1.5 max-w-none" />
+            </Button>
+          </div>
+        </div>
+        <div className="flex flex-col items-center justify-center rounded-[18px] border-2 border-dashed border-plum/55 bg-cream/35 p-8 text-center">
+          <h3 className="font-display text-[30px] font-bold">Your shop here</h3>
+          <p className="mt-3 max-w-[300px] text-[17px] leading-[25px]">Put your team in front of hundreds of USC students.</p>
+          <Button asChild variant="marketOutlineDark" size="market" className="mt-8 px-6 py-3 text-[17px]">
+            <a href={`mailto:${contactEmail}`}>Get in touch</a>
+          </Button>
         </div>
       </div>
-    </section>
+    </ShopFront>
   );
 }

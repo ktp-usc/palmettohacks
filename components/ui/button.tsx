@@ -19,12 +19,23 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // Night Market: pill CTAs. Hover lift only on pointer devices, press scales to 0.97.
+        market:
+          "rounded-full bg-mustard font-display font-semibold text-plum drop-shadow-[0_4px_4px_#1a083347] ease-strong transition-[transform,filter] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:brightness-105",
+        marketOutline:
+          "rounded-full border-2 border-cream font-display font-semibold text-cream ease-strong transition-[transform,background-color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-cream/10",
+        marketOutlineDark:
+          "rounded-full border-2 border-plum font-display font-semibold text-plum ease-strong transition-[transform,background-color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-plum/10",
+        marketDark:
+          "rounded-full bg-plum font-display font-semibold text-cream ease-strong transition-[transform,filter] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:brightness-125",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
         xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
+        market: "h-auto px-[30px] py-[15px] text-lg",
+        marketSm: "h-auto px-[22px] py-[13px] text-[15px]",
         icon: "size-9",
         "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",
