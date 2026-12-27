@@ -28,17 +28,17 @@ export function Countdown({ size = "lg", className }: { size?: "lg" | "md"; clas
   ];
 
   return (
-    <div role="timer" aria-label="Time until doors open" className={cn("flex gap-3", className)}>
+    <div role="timer" aria-label="Time until doors open" className={cn("flex gap-2 min-[375px]:gap-3", className)}>
       {parts.map(([label, value]) => (
         <div
           key={label}
           className={cn(
-            "rounded-2xl bg-cream text-center text-plum drop-shadow-[0_4px_4px_#1a08334d]",
-            size === "lg" ? "w-[102px] py-3" : "w-[94px] py-2.5",
+            "min-w-0 flex-1 rounded-2xl bg-cream text-center text-plum drop-shadow-[0_4px_4px_#1a08334d]",
+            size === "lg" ? "max-w-[102px] py-3" : "max-w-[94px] py-2.5 md:min-w-[94px]",
           )}
         >
-          <div className={cn("font-display font-bold leading-none", size === "lg" ? "text-[46px]" : "text-[44px]")}>{value}</div>
-          <div className="mt-2 text-sm font-semibold text-plum/75">{label}</div>
+          <div className={cn("font-display font-bold leading-none", size === "lg" ? "text-[46px]" : "text-[34px] min-[375px]:text-[44px]")}>{value}</div>
+          <div className="mt-2 text-xs font-semibold min-[375px]:text-sm text-plum/75">{label}</div>
         </div>
       ))}
     </div>

@@ -3,6 +3,10 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The 3D street needs room for a shop between the header and the trail; anything smaller (phones, sideways phones) gets
+   the plain stack. Keep in step with isDesktop() in lib/walk.ts. */
+@custom-variant walk { @media (min-width: 768px) and (min-height: 600px) { @slot; } }
+@custom-variant stack { @media not all and (min-width: 768px) and (min-height: 600px) { @slot; } }
 
 @theme inline {
     --radius-sm: calc(var(--radius) - 4px);

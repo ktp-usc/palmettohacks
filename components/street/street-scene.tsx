@@ -97,7 +97,7 @@ export function StreetScene() {
     <div
       id="walk-scene"
       aria-hidden
-      className="absolute inset-0 hidden overflow-hidden bg-[#1d1545] opacity-0 md:block"
+      className="absolute inset-0 hidden overflow-hidden bg-[#1d1545] opacity-0 walk:block"
     >
       <div id="walk-sky" className="absolute inset-0">
         <div className="absolute inset-0" style={vp}>

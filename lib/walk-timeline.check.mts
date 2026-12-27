@@ -1,8 +1,9 @@
 // Regression check for the scroll timeline. Run: npm run check:walk
 import assert from "node:assert/strict";
 
+import { AISLE } from "./booths.ts";
 import { project } from "./walk-project.ts";
-import { frameAt, holdCenter, SEG, STALLS, STOP_COUNT, stopStart, TOTAL, TURN, VIEW_DISTANCE } from "./walk-timeline.ts";
+import { frameAt, holdCenter, SEG, STALLS, STOP_COUNT, stopStart, TOTAL, travel, TURN, VIEW_DISTANCE, viewAt } from "./walk-timeline.ts";
 
 // 1. Every stop is fully open (panel up, street dimmed) at the middle of its hold, and no other shop is.
 for (let i = 1; i <= STOP_COUNT; i++) {
@@ -46,6 +47,21 @@ for (let i = 1; i < STOP_COUNT; i++) {
   for (let p = from; p <= from + SEG.walk + SEG.enter * 0.65; p += STEP) {
     const at = project(frameAt(p).pose, x, 0, z); // its middle: up to 1000px off centre still shows part of the front
     assert.ok(at && Math.abs(at.x) < 1000, `stall ${i} leaves the screen at p=${p.toFixed(2)}`);
+  }
+}
+
+// 4. A jump between any two places starts and ends exactly on them, stays in the aisle and never shows two shops at once.
+const places = [0, ...Array.from({ length: STOP_COUNT }, (_, i) => holdCenter(i + 1))].map(viewAt);
+for (const a of places) for (const b of places) {
+  if (a === b) continue;
+  const end = travel(a, b, 1);
+  assert.deepEqual({ ...end, pose: b.pose }, b);
+  for (const k of ["cx", "cy", "cz", "yaw", "f"] as const) assert.ok(Math.abs(end.pose[k] - b.pose[k]) < 1e-6, `jump ends off its mark (${k})`);
+  assert.deepEqual(travel(a, b, 0).panels, a.panels);
+  for (let t = 0; t <= 1; t += 0.01) {
+    const v = travel(a, b, t);
+    assert.ok(Math.abs(v.pose.cx) < AISLE, "camera leaves the aisle");
+    assert.ok(v.panels.filter((o) => o > 0.01).length <= 1, "two shops open during a jump");
   }
 }
 console.log(`walk timeline ok: max step cz ${maxCz.toFixed(1)}, yaw ${maxYaw.toFixed(2)}, opacity ${maxOp.toFixed(3)}`);

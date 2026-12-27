@@ -48,7 +48,7 @@ export default function SponsorsSection() {
       <div className="mt-3 grid gap-5 md:grid-cols-2 md:gap-7">
         <div className="overflow-hidden rounded-[18px] bg-cream shadow-[0_0_22px_#f2c14e8c,0_14px_22px_#1a083361]">
           <div aria-hidden className="h-[30px]" style={{ background: "repeating-linear-gradient(90deg, var(--coral) 0 12.5%, var(--mustard) 12.5% 25%)" }} />
-          <div className="p-10 pt-7">
+          <div className="p-5 min-[375px]:p-10 min-[375px]:pt-7">
             <div className="flex h-24 items-center justify-center rounded-xl bg-plum p-4">
               <img src={bic.logo} alt="" className="max-h-full max-w-full object-contain" />
             </div>
@@ -60,7 +60,7 @@ export default function SponsorsSection() {
             </Button>
           </div>
         </div>
-        <div className="flex flex-col items-center justify-center rounded-[18px] border-2 border-dashed border-plum/55 bg-cream/35 p-8 text-center">
+        <div className="flex flex-col items-center justify-center rounded-[18px] border-2 border-dashed border-plum/55 bg-cream/35 p-5 min-[375px]:p-8 text-center">
           <h3 className="font-display text-[30px] font-bold">Your shop here</h3>
           <p className="mt-3 max-w-[300px] text-[17px] leading-[25px]">Put your team in front of hundreds of USC students.</p>
           <Button asChild variant="marketOutlineDark" size="market" className="mt-8 px-6 py-3 text-[17px]">

@@ -46,7 +46,11 @@ next-env.d.ts
 out
 gen
 
-# claude
-CLAUDE.md
+# claude / ai tooling
+CLAUDE*.md
+.claude/
+.impeccable/
+AGENTS.md
+CHANGES.md
 reqs.md
 

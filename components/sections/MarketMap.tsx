@@ -48,7 +48,7 @@ export default function MarketMap({ registrationUrl }: { registrationUrl: string
         <WalkLink
           key={s.stop}
           stop={s.stop}
-          className="group absolute rounded-[10px] outline-none focus-visible:ring-4 focus-visible:ring-mustard"
+          className="group absolute rounded-[10px] outline-none focus-visible:ring-4 focus-visible:ring-plum"
           style={box(s.x, s.y, 150, 166)}
         >
           <span
@@ -72,7 +72,7 @@ export default function MarketMap({ registrationUrl }: { registrationUrl: string
         href={registrationUrl}
         target="_blank"
         rel="noreferrer"
-        className="group absolute flex items-center justify-center bg-mustard font-display font-bold text-plum shadow-[0_4px_8px_#1a08334d] outline-none transition-transform duration-150 ease-strong focus-visible:ring-4 focus-visible:ring-cream active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-1"
+        className="group absolute flex items-center justify-center bg-mustard font-display font-bold text-plum shadow-[0_4px_8px_#1a08334d] outline-none transition-transform duration-150 ease-strong focus-visible:ring-4 focus-visible:ring-plum active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-1"
         style={{ ...box(300, 18, 160, 64), borderRadius: u(12), fontSize: u(24) }}
       >
         Register

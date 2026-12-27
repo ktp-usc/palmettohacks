@@ -18,7 +18,7 @@ export function StreetTrail() {
       inert={!visible}
       style={{ transform: `translate(-50%, ${-lift}px)` }}
       className={cn(
-        "fixed bottom-6 left-1/2 z-40 hidden h-[68px] w-[600px] rounded-[34px] bg-night-2/80 drop-shadow-[0_4px_5px_#1a08334d] transition-opacity duration-300 ease-strong md:block",
+        "fixed bottom-6 left-1/2 z-40 hidden h-[68px] w-[600px] rounded-[34px] bg-night-2/80 drop-shadow-[0_4px_5px_#1a08334d] transition-opacity duration-300 ease-strong walk:block",
         !visible && "pointer-events-none opacity-0",
       )}
     >

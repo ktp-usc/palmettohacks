@@ -14,7 +14,7 @@ export default function HeroSection() {
       id="home"
       data-walk="hero-fit"
       aria-labelledby="home-title"
-      className="relative overflow-hidden bg-gradient-to-b from-night via-night-3 via-60% to-dusk px-6 pb-28 pt-[104px] md:min-h-svh lg:pb-24 xl:pl-[72px] xl:pr-10"
+      className="relative overflow-hidden bg-gradient-to-b from-night via-night-3 via-60% to-dusk px-6 pb-28 pt-[104px] walk:min-h-svh lg:pb-24 xl:pl-[72px] xl:pr-10"
     >
       <Stars count={45} band={0.55} seed={3} />
       <img alt="" src="/market/paper-hill-1.svg" className="pointer-events-none absolute -left-5 bottom-0 h-[144px] w-[calc(100%+40px)] max-w-none" />
@@ -68,7 +68,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <p className="absolute inset-x-0 bottom-16 hidden text-center text-[15px] font-semibold text-cream/90 md:block">Scroll to walk in</p>
+      <p className="absolute inset-x-0 bottom-16 hidden text-center text-[15px] font-semibold text-cream/90 walk:block">Scroll to walk in</p>
     </section>
   );
 }

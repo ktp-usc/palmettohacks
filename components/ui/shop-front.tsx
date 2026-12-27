@@ -49,7 +49,7 @@ export function ShopFront({
       <div className="mx-[18px] mt-4 rounded-[22px] bg-(--shop-dark) p-3 shadow-[0_6px_12px_#1a08334d]">
         <div
           className={cn(
-            "min-h-[440px] rounded-2xl bg-gradient-to-b from-[#fff3c4] to-[#ffd98a] p-5 text-plum shadow-[0_0_30px_#ffc66b80] sm:p-8 md:max-h-[calc(100svh-17rem)] md:overflow-y-auto",
+            "min-h-[440px] rounded-2xl bg-gradient-to-b from-[#fff3c4] to-[#ffd98a] p-5 text-plum shadow-[0_0_30px_#ffc66b80] sm:p-8 walk:max-h-[calc(100svh-17rem)] walk:overflow-y-auto",
             windowClassName,
           )}
         >

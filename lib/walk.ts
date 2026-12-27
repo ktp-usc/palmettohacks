@@ -16,10 +16,11 @@ type Walk = { stop: number; lift: number; trail: boolean; set: (w: Partial<Pick<
 // `lift` is how many px of footer are on screen, so the trail can sit above it.
 export const useWalk = create<Walk>((set) => ({ stop: 0, lift: 0, trail: false, set }));
 
-export const isDesktop = () => window.matchMedia("(min-width: 768px)").matches;
+/** True while the 3D street is on. Same condition as the `walk` variant in globals.css. */
+export const isDesktop = () => window.matchMedia("(min-width: 768px) and (min-height: 600px)").matches;
 
-/** Set by a jump so the walk engine snaps to the destination instead of easing through every stop on the way. */
-export const jump = { snap: false };
+/** Set by a jump so the walk engine glides straight to the destination instead of walking past every stop on the way. */
+export const jump = { pending: false };
 
 /** Page scroll (px) that rests in the middle of stop i on the pinned street. */
 export function stopScrollTop(i: number) {
@@ -28,10 +29,15 @@ export function stopScrollTop(i: number) {
   return street.getBoundingClientRect().top + window.scrollY + holdCenter(i) * window.innerHeight;
 }
 
-/** Jump straight to a stop (0 = landing map). Desktop scrolls the pinned street to the middle of that shop. */
+/** Go to a stop (0 = landing map). On the street the page scrolls at once and the walk engine animates the camera there. */
 export function goToStop(i: number) {
-  jump.snap = true;
-  if (i === 0) return window.scrollTo({ top: 0, behavior: "instant" });
-  if (isDesktop()) return window.scrollTo({ top: stopScrollTop(i), behavior: "instant" });
-  document.getElementById(STOPS[i - 1].id)?.scrollIntoView({ behavior: "instant" });
+  if (isDesktop()) {
+    const top = i === 0 ? 0 : Math.round(stopScrollTop(i));
+    if (Math.abs(top - window.scrollY) < 1) return; // already there: no scroll event would clear `pending`
+    jump.pending = true;
+    return window.scrollTo({ top, behavior: "instant" });
+  }
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+  if (i === 0) return window.scrollTo({ top: 0, behavior });
+  document.getElementById(STOPS[i - 1].id)?.scrollIntoView({ behavior });
 }

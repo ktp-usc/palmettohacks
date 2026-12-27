@@ -27,8 +27,8 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between bg-night-2/95 px-6 lg:px-12">
-      <a href="#" onClick={(e) => go(e, 0)} className="flex items-center gap-2.5 font-display text-xl font-bold text-cream sm:text-2xl">
+    <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between bg-night-2/95 px-4 min-[375px]:px-6 lg:px-12">
+      <a href="#" onClick={(e) => go(e, 0)} className="flex items-center gap-2 font-display text-[17px] font-bold text-cream min-[375px]:gap-2.5 min-[375px]:text-xl sm:text-2xl">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/market/logo-mark.svg" alt="" className="h-5 w-4" />
         PalmettoHacks
@@ -55,8 +55,8 @@ export default function Header() {
         })}
       </nav>
 
-      <div className="flex items-center gap-3">
-        <Button asChild variant="market" size="marketSm">
+      <div className="flex items-center gap-1 min-[375px]:gap-3">
+        <Button asChild variant="market" size="marketSm" className="max-[374px]:px-4">
           <a href={registrationUrl} target="_blank" rel="noreferrer">
             Register
           </a>

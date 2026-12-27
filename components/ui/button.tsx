@@ -19,15 +19,15 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
-        // Night Market: pill CTAs. Hover lift only on pointer devices, press scales to 0.97.
+        // Night Market: pill CTAs. The focus ring is a plum line with a cream gap, so it shows on night, cream and yellow. Hover lift only on pointer devices, press scales to 0.97.
         market:
-          "rounded-full bg-mustard font-display font-semibold text-plum drop-shadow-[0_4px_4px_#1a083347] ease-strong transition-[transform,filter] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:brightness-105",
+          "rounded-full focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream bg-mustard font-display font-semibold text-plum drop-shadow-[0_4px_4px_#1a083347] ease-strong transition-[transform,filter] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:brightness-105",
         marketOutline:
-          "rounded-full border-2 border-cream font-display font-semibold text-cream ease-strong transition-[transform,background-color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-cream/10",
+          "rounded-full focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:border-cream border-2 border-cream font-display font-semibold text-cream ease-strong transition-[transform,background-color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-cream/10",
         marketOutlineDark:
-          "rounded-full border-2 border-plum font-display font-semibold text-plum ease-strong transition-[transform,background-color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-plum/10",
+          "rounded-full focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:border-plum border-2 border-plum font-display font-semibold text-plum ease-strong transition-[transform,background-color] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:bg-plum/10",
         marketDark:
-          "rounded-full bg-plum font-display font-semibold text-cream ease-strong transition-[transform,filter] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:brightness-125",
+          "rounded-full focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream bg-plum font-display font-semibold text-cream ease-strong transition-[transform,filter] duration-150 active:scale-[0.97] [@media(hover:hover)]:hover:brightness-125",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

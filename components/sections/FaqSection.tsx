@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { ShopFront } from "@/components/ui/shop-front";
 import { cn } from "@/lib/utils";
+import { isDesktop } from "@/lib/walk";
 
 // Answers that mention a date, length or year were rewritten for 2027: the event length is not
 // confirmed, so no 24-hour or overnight claims. The date answer is new and minimal.
@@ -53,6 +54,12 @@ const faqs = [
 export default function FaqSection() {
   const [open, setOpen] = useState(0);
 
+  const choose = (i: number, item: HTMLElement | null) => {
+    setOpen(i);
+    // In the stack, closing a longer answer above can pull this question off screen: bring it back if so.
+    if (!isDesktop()) requestAnimationFrame(() => item?.scrollIntoView({ block: "nearest", behavior: "instant" }));
+  };
+
   return (
     <ShopFront tone="faq" title="Questions?" titleId="faq-title" windowClassName="flex flex-col gap-3">
       <div className="grid gap-x-5 gap-y-1 md:grid-cols-2">
@@ -63,12 +70,12 @@ export default function FaqSection() {
               const i = c * 5 + j;
               const isOpen = open === i;
               return (
-                <li key={faq.q}>
+                <li key={faq.q} className="scroll-mt-20 scroll-mb-4">
                   <button
                     type="button"
-                    onClick={() => setOpen(i)}
+                    onClick={(e) => choose(i, e.currentTarget.closest("li"))}
                     aria-expanded={isOpen}
-                    aria-controls="faq-answer"
+                    aria-controls={`faq-answer-${i} faq-answer`}
                     className={cn(
                       "flex min-h-[46px] w-full cursor-pointer items-center justify-between gap-3 rounded-[23px] px-[18px] py-2 text-left font-display font-medium outline-none drop-shadow-[0_5px_4.5px_#1a083340] transition-[transform,background-color] duration-150 ease-strong focus-visible:ring-2 focus-visible:ring-plum active:scale-[0.98]",
                       isOpen ? "bg-mustard" : "bg-cream [@media(hover:hover)]:hover:bg-white",
@@ -80,13 +87,17 @@ export default function FaqSection() {
                       {!isOpen && <span className="absolute inset-y-0 left-1/2 w-[2.5px] -translate-x-1/2 rounded-full bg-plum" />}
                     </span>
                   </button>
+                  {/* Small windows: the answer sits under its question. The street has one shared answer box below. */}
+                  <p id={`faq-answer-${i}`} hidden={!isOpen} className="px-[18px] pb-4 pt-3 text-[15px] leading-[22px] walk:hidden">
+                    {faq.a}
+                  </p>
                 </li>
               );
             })}
           </ul>
         ))}
       </div>
-      <div id="faq-answer" role="region" aria-live="polite" className="rounded-2xl bg-cream p-[22px] drop-shadow-[0_3px_3px_#1a083338]">
+      <div id="faq-answer" role="region" aria-live="polite" className="stack:hidden rounded-2xl bg-cream p-[22px] drop-shadow-[0_3px_3px_#1a083338]">
         <h3 className="font-display text-[19px] font-semibold leading-tight">{faqs[open].q}</h3>
         <p className="mt-2.5 text-[15px] leading-[22px] text-plum/90">{faqs[open].a}</p>
       </div>

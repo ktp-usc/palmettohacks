@@ -116,6 +116,43 @@ export function frameAt(p: number): Frame {
   return { pose, panel, panelOpacity, dim, stop };
 }
 
+/** What is on screen: the street frame plus how far the landing map has given way to it. */
+export type View = { pose: Pose; panels: number[]; dim: number; lift: number; street: number };
+
+export function viewAt(p: number): View {
+  const f = frameAt(p);
+  return {
+    pose: f.pose,
+    panels: STOP_WORLD.map((_, i) => (f.panel === i + 1 ? f.panelOpacity : 0)),
+    dim: f.dim,
+    lift: smooth(p / (INTRO * 0.9)),
+    // One shared window so the map and the street cross-fade: the two always add up to a full picture.
+    street: smooth((p - 0.12) / 0.5),
+  };
+}
+
+/** A jump from one view to another, t 0..1: the open shop closes, the camera glides over, the next shop opens. */
+export function travel(a: View, b: View, t: number): View {
+  const go = smooth((t - 0.08) / 0.74);
+  const pose = mix(a.pose, b.pose, go);
+  // On a long trip look down the street on the way, rather than sliding sideways past the stalls.
+  pose.yaw *= 1 - 0.85 * Math.sin(Math.PI * go) * Math.min(1, Math.abs(b.pose.cz - a.pose.cz) / 1200);
+  const out = 1 - smooth(t / 0.3);
+  const open = smooth((t - 0.68) / 0.32);
+  const lerp = (x: number, y: number, k: number) => x + (y - x) * k;
+  return {
+    pose,
+    panels: a.panels.map((from, i) => (from && b.panels[i] ? lerp(from, b.panels[i], go) : from * out + b.panels[i] * open)),
+    dim: lerp(a.dim, b.dim, go),
+    lift: lerp(a.lift, b.lift, go),
+    street: lerp(a.street, b.street, smooth(b.street > a.street ? t / 0.5 : (t - 0.5) / 0.5)),
+  };
+}
+
+/** How long a jump takes, in ms: longer for a longer trip or a wider turn. */
+export const travelTime = (a: View, b: View) =>
+  850 + 450 * Math.min(1, Math.max(Math.abs(b.pose.cz - a.pose.cz) / 3000, Math.abs(b.pose.yaw - a.pose.yaw) / (2 * TURN)));
+
 /** Eye position along the street (z) for a pose; the eye stands 1500 in front of the camera group. */
 export const eyeOf = (pose: Pose) => pose.cz + 1500;
 
