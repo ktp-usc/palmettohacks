@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "When and where is PalmettoHacks 2027?",
-    a: "PalmettoHacks 2027 is on Saturday, March 20, 2027 at the University of South Carolina in Columbia, SC. Specific venue and schedule details will be shared with registered participants.",
+    a: "PalmettoHacks 2027 is on Saturday, March 20, 2027 in the Swearingen Building at the University of South Carolina, 301 Main St, Columbia, SC 29208. The schedule is still being worked out.",
   },
   {
     q: "Who can participate?",

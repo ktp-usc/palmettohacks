@@ -1,3 +1,4 @@
+import { RegisterLink } from "@/components/street/register-link";
 import { WalkLink } from "@/components/street/walk-link";
 
 // The map is drawn on a 760 x 744 board and scaled with container-query units,
@@ -10,16 +11,18 @@ function Art({ src, x, y, w, h }: { src: string; x: number; y: number; w: number
   return <img alt="" src={`/market/${src}.svg`} className="absolute max-w-none" style={box(x, y, w, h)} />;
 }
 
-const TREES: [number, number][] = [[10, 664], [674, 584], [664, 304], [4, 404], [44, 104], [664, 84], [124, 674], [534, 614], [224, 14], [494, 34]];
+const TREES: [number, number][] = [[10, 664], [674, 594], [484, 320], [215, 440], [44, 50], [484, 520], [150, 682], [534, 614], [224, 14], [484, 140]];
 
 const SHOPS = [
-  { stop: 1, x: 45, y: 492, roof: "var(--coral)", title: "About", sub: "What it is", labelX: 27.5 },
-  { stop: 2, x: 555, y: 377, roof: "var(--mustard)", title: "Sponsors", sub: "Our partners", labelX: 16.5 },
-  { stop: 3, x: 45, y: 252, roof: "var(--teal)", title: "Organizer", sub: "Who runs it", labelX: 13 },
-  { stop: 4, x: 555, y: 142, roof: "var(--rose)", title: "FAQ", sub: "Your questions", labelX: 10 },
+  { stop: 1, x: 45, y: 515, roof: "var(--coral)", title: "About", sub: "What it is", labelX: 27.5 },
+  { stop: 2, x: 555, y: 434, roof: "var(--mustard)", title: "Sponsors", sub: "Our partners", labelX: 16.5 },
+  { stop: 3, x: 45, y: 323, roof: "var(--shop-tracks-awn)", title: "Tracks", sub: "Under construction", labelX: -1 },
+  { stop: 4, x: 555, y: 242, roof: "var(--shop-schedule-awn)", title: "Schedule", sub: "Under construction", labelX: -1 },
+  { stop: 5, x: 45, y: 131, roof: "var(--teal)", title: "Organizer", sub: "Who runs it", labelX: 13 },
+  { stop: 6, x: 555, y: 50, roof: "var(--rose)", title: "FAQ", sub: "Your questions", labelX: 10 },
 ];
 
-export default function MarketMap({ registrationUrl }: { registrationUrl: string }) {
+export default function MarketMap() {
   return (
     <div
       className="relative aspect-[760/744] w-full overflow-hidden rounded-[30px] bg-cream-2 shadow-[0_10px_26px_#1a083366] [container-type:inline-size]"
@@ -39,10 +42,12 @@ export default function MarketMap({ registrationUrl }: { registrationUrl: string
           <Art src="tree-top" x={x + 9} y={y + 7} w={34} h={34} />
         </span>
       ))}
-      <Art src="path-about" x={107} y={527} w={236} h={26} />
-      <Art src="path-sponsors" x={377} y={417} w={266} h={26} />
-      <Art src="path-organizer" x={107} y={287} w={286} h={26} />
-      <Art src="path-faq" x={337} y={177} w={306} h={26} />
+      <Art src="path-about" x={107} y={550} w={236} h={26} />
+      <Art src="path-sponsors" x={377} y={469} w={266} h={26} />
+      <Art src="path-organizer" x={107} y={358} w={286} h={26} />
+      <Art src="path-faq" x={337} y={277} w={306} h={26} />
+      <Art src="path-organizer" x={107} y={166} w={286} h={26} />
+      <Art src="path-faq" x={337} y={85} w={306} h={26} />
 
       {SHOPS.map((s) => (
         <WalkLink
@@ -68,15 +73,12 @@ export default function MarketMap({ registrationUrl }: { registrationUrl: string
         </WalkLink>
       ))}
 
-      <a
-        href={registrationUrl}
-        target="_blank"
-        rel="noreferrer"
+      <RegisterLink
         className="group absolute flex items-center justify-center bg-mustard font-display font-bold text-plum shadow-[0_4px_8px_#1a08334d] outline-none transition-transform duration-150 ease-strong focus-visible:ring-4 focus-visible:ring-plum active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-1"
         style={{ ...box(300, 18, 160, 64), borderRadius: u(12), fontSize: u(24) }}
       >
         Register
-      </a>
+      </RegisterLink>
 
       <span className="absolute bg-violet shadow-[0_2px_4px_#1a08334d]" style={{ ...box(318, 688, 20, 30), borderRadius: u(4) }} />
       <span className="absolute bg-violet shadow-[0_2px_4px_#1a08334d]" style={{ ...box(422, 688, 20, 30), borderRadius: u(4) }} />

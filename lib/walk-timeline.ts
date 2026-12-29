@@ -8,7 +8,7 @@ export const INTRO = 1.0; // landing map zooms into the street
 export const SEG = { walk: 0.9, enter: 1.4, hold: 0.7, exit: 0.6 } as const;
 export const LAST_HOLD = 1.2;
 const STOP_LEN = SEG.walk + SEG.enter + SEG.hold + SEG.exit;
-export const STOP_COUNT = 5;
+export const STOP_COUNT = SHOPS.length + 1; // the stalls, then Register at the gate
 
 export const stopStart = (i: number) => INTRO + (i - 1) * STOP_LEN;
 export const TOTAL = stopStart(STOP_COUNT) + SEG.walk + SEG.enter + LAST_HOLD;

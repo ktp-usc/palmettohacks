@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/street/countdown";
+import { RegisterLink } from "@/components/street/register-link";
 import { WalkLink } from "@/components/street/walk-link";
 import { ShopFront } from "@/components/ui/shop-front";
-import { eventDateLabel, eventVenueLabel, registrationUrl } from "@/lib/site";
+import { eventDateLabel, eventVenueAddress, eventVenueLabel, registrationUrl } from "@/lib/site";
 
 export default function RegisterSection() {
   return (
@@ -13,15 +14,20 @@ export default function RegisterSection() {
           {eventDateLabel}
           <br />
           {eventVenueLabel}
+          <br />
+          {eventVenueAddress}
         </p>
+        {!registrationUrl && <p className="mt-8 font-display text-2xl font-semibold">Registration opens soon.</p>}
         <div className="mt-8 flex flex-wrap gap-4">
-          <Button asChild variant="market" size="market">
-            <a href={registrationUrl} target="_blank" rel="noreferrer">
-              Register free
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="" src="/market/chevron.svg" className="h-3 w-1.5 max-w-none" />
-            </a>
-          </Button>
+          {registrationUrl && (
+            <Button asChild variant="market" size="market">
+              <RegisterLink>
+                Register free
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" src="/market/chevron.svg" className="h-3 w-1.5 max-w-none" />
+              </RegisterLink>
+            </Button>
+          )}
           <Button asChild variant="marketOutlineDark" size="market" className="py-[13px]">
             <WalkLink stop={0}>Back to the map</WalkLink>
           </Button>

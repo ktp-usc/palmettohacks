@@ -8,7 +8,7 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata: Metadata = {
     title: "PalmettoHacks 2027 - Hosted by Kappa Theta Pi",
-    description: "PalmettoHacks 2027 is a hackathon hosted by Kappa Theta Pi at the University of South Carolina on March 20, 2027. A hackathon for every major: team up, pitch an idea, and build something real."
+    description: "PalmettoHacks 2027 is a hackathon hosted by Kappa Theta Pi in the Swearingen Building (301 Main St, Columbia, SC 29208) at the University of South Carolina on March 20, 2027. A hackathon for every major: team up, pitch an idea, and build something real."
 };
 
 export const viewport: Viewport = { themeColor: "#241a52" };

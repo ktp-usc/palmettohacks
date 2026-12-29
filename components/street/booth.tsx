@@ -30,7 +30,7 @@ const goods = (items: number[][], bottom: number, colours: Palette["goods"]) =>
     <div key={left} className="absolute" style={{ left, width, height, top: bottom - height, background: colours[i % 3] }} />
   ));
 
-export function MarketBooth({ side, z, label, colours: c }: Booth) {
+export function MarketBooth({ side, z, label, closed, colours: c }: Booth) {
   const wall = `linear-gradient(${c.wallTop}, ${c.wallBottom})`;
   // Inside faces are lit like the back wall, then tinted: the camera sees them from within and from the aisle.
   const sideWall = `linear-gradient(#1b123600, #1b12363d), linear-gradient(${c.side}, ${c.side})`;
@@ -60,6 +60,15 @@ export function MarketBooth({ side, z, label, colours: c }: Booth) {
       </div>
       <div className={face} style={flat(-W / 2, COUNTER, -54, W, 66, "rotateX(90deg)", { background: c.top })} />
       <div className={face} style={flat(-W / 2, COUNTER - 60, -20, W, 60)}>{goods(CRATES, 60, c.goods)}</div>
+
+      {closed && (
+        <div
+          className={`${face} flex items-center justify-center rounded-lg p-3`}
+          style={flat(-W / 2 + 20, COUNTER + 40, 10, W - 40, 92, "", { background: "repeating-linear-gradient(-55deg, #f2c14e 0 22px, #3b2358 22px 44px)" })}
+        >
+          <span className="flex size-full items-center justify-center rounded bg-[#fff6e4] font-display text-[38px] font-bold leading-none text-[#3b2358]">Under construction</span>
+        </div>
+      )}
 
       {/* posts, roof, striped awning and its sign */}
       {[-W / 2, W / 2 - 8].map((x) => (

@@ -2,10 +2,12 @@ import { create } from "zustand";
 
 import { holdCenter } from "@/lib/walk-timeline";
 
-// Stop 0 is the landing map; 1..5 are the shops along the street.
+// Stop 0 is the landing map; the rest are the shops, in walking order, along the street.
 export const STOPS = [
   { id: "about", label: "About" },
   { id: "sponsors", label: "Sponsors" },
+  { id: "tracks", label: "Tracks" },
+  { id: "schedule", label: "Schedule" },
   { id: "organizer", label: "Organizer" },
   { id: "faq", label: "FAQ" },
   { id: "register", label: "Register" },

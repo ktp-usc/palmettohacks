@@ -3,6 +3,8 @@ import Footer from "@/components/footer";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import SponsorsSection from "@/components/sections/SponsorsSection";
+import TracksSection from "@/components/sections/TracksSection";
+import ScheduleSection from "@/components/sections/ScheduleSection";
 import OrganizersSection from "@/components/sections/OrganizersSection";
 import FaqSection from "@/components/sections/FaqSection";
 import RegisterSection from "@/components/sections/RegisterSection";
@@ -19,9 +21,11 @@ export default function Home() {
         <Street hero={<HeroSection />}>
           <Stop n={1}><AboutSection /></Stop>
           <Stop n={2}><SponsorsSection /></Stop>
-          <Stop n={3}><OrganizersSection /></Stop>
-          <Stop n={4}><FaqSection /></Stop>
-          <Stop n={5}><RegisterSection /></Stop>
+          <Stop n={3}><TracksSection /></Stop>
+          <Stop n={4}><ScheduleSection /></Stop>
+          <Stop n={5}><OrganizersSection /></Stop>
+          <Stop n={6}><FaqSection /></Stop>
+          <Stop n={7}><RegisterSection /></Stop>
         </Street>
       </main>
       <Footer />

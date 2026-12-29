@@ -18,7 +18,7 @@ export function StreetTrail() {
       inert={!visible}
       style={{ transform: `translate(-50%, ${-lift}px)` }}
       className={cn(
-        "fixed bottom-6 left-1/2 z-40 hidden h-[68px] w-[600px] rounded-[34px] bg-night-2/80 drop-shadow-[0_4px_5px_#1a08334d] transition-opacity duration-300 ease-strong walk:block",
+        "fixed bottom-6 left-1/2 z-40 hidden h-[68px] w-[720px] rounded-[34px] bg-night-2/80 drop-shadow-[0_4px_5px_#1a08334d] transition-opacity duration-300 ease-strong walk:block",
         !visible && "pointer-events-none opacity-0",
       )}
     >
@@ -35,7 +35,7 @@ export function StreetTrail() {
             onClick={() => goToStop(i)}
             aria-current={i === stop ? "step" : undefined}
             style={{ left: `${(i / last) * 100}%` }}
-            className="absolute top-0 h-full w-[92px] -translate-x-1/2 cursor-pointer rounded-xl text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+            className="absolute top-0 h-full w-[88px] -translate-x-1/2 cursor-pointer rounded-xl text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-mustard"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

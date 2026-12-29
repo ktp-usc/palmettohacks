@@ -3,9 +3,10 @@ import { CalendarDays } from "lucide-react";
 import MarketMap from "@/components/sections/MarketMap";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/street/countdown";
+import { RegisterLink } from "@/components/street/register-link";
 import { Stars } from "@/components/street/sky";
 import { WalkLink } from "@/components/street/walk-link";
-import { eventDateLabel, eventVenueLabel, registrationUrl } from "@/lib/site";
+import { eventDateLabel, eventVenueAddress, eventVenueLabel } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 export default function HeroSection() {
@@ -39,7 +40,10 @@ export default function HeroSection() {
                 <img alt="" src="/market/pin.svg" className="absolute left-[3px] top-0 h-[25px] w-5 max-w-none" />
                 <img alt="" src="/market/pin-dot.svg" className="absolute left-[9px] top-[6px] size-2 max-w-none" />
               </span>
-              {eventVenueLabel}
+              <span>
+                {eventVenueLabel}
+                <span className="mt-1 block font-sans text-base font-medium text-cream/85">{eventVenueAddress}</span>
+              </span>
             </li>
           </ul>
 
@@ -48,10 +52,10 @@ export default function HeroSection() {
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button asChild variant="market" size="market">
-              <a href={registrationUrl} target="_blank" rel="noreferrer">
+              <RegisterLink>
                 Register free
                 <img alt="" src="/market/chevron.svg" className="h-3 w-1.5 max-w-none" />
-              </a>
+              </RegisterLink>
             </Button>
             <Button asChild variant="marketOutline" size="market" className="py-[13px]">
               <WalkLink stop={1}>
@@ -64,7 +68,7 @@ export default function HeroSection() {
         </div>
 
         <div className="hidden w-full md:block max-lg:mx-auto max-lg:max-w-[max(360px,calc(100svh-640px))] lg:pt-2">
-          <MarketMap registrationUrl={registrationUrl} />
+          <MarketMap />
         </div>
       </div>
 

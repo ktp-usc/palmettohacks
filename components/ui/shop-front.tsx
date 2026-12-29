@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type ShopTone = "about" | "sponsors" | "organizer" | "faq" | "end";
+export type ShopTone = "about" | "sponsors" | "tracks" | "schedule" | "organizer" | "faq" | "end";
 
 const STRIPES = 14;
 

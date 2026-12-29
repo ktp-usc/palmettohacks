@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1296px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="flex items-center gap-2.5 font-display text-xl font-bold">
-            <img src="/market/logo-mark.svg" alt="" className="h-5 w-4" />
+            <img src="/market/logo-mark.svg" alt="" className="h-7 w-auto translate-y-[8.5%]" />
             PalmettoHacks
           </p>
           <p className="mt-1 text-sm text-cream/85">Organized by Kappa Theta Pi at the University of South Carolina.</p>

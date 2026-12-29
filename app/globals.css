@@ -83,6 +83,8 @@
     /* Shop colour sets, one per stop (frame, shadowed trim, awning stripe) */
     --shop-about: #f4a28c;   --shop-about-dark: #c9705c;   --shop-about-awn: #e8564a;
     --shop-sponsors: #6cc5b0; --shop-sponsors-dark: #3f9c86; --shop-sponsors-awn: #2d7f6b;
+    --shop-tracks: #86aee0;  --shop-tracks-dark: #4a70b5;  --shop-tracks-awn: #3f68b0;
+    --shop-schedule: #a9c76b; --shop-schedule-dark: #6f9140; --shop-schedule-awn: #64873a;
     --shop-organizer: #f2c14e; --shop-organizer-dark: #c9972a; --shop-organizer-awn: #c9972a;
     --shop-faq: #e07a9a;     --shop-faq-dark: #b04c6a;     --shop-faq-awn: #b04c6a;
     --shop-end: #e8564a;     --shop-end-dark: #b8382d;     --shop-end-awn: #f2c14e;
@@ -132,6 +134,8 @@
 /* Shop colour sets: ShopFront reads --shop, --shop-dark and --shop-awn. */
 [data-tone="about"] { --shop: var(--shop-about); --shop-dark: var(--shop-about-dark); --shop-awn: var(--shop-about-awn); }
 [data-tone="sponsors"] { --shop: var(--shop-sponsors); --shop-dark: var(--shop-sponsors-dark); --shop-awn: var(--shop-sponsors-awn); }
+[data-tone="tracks"] { --shop: var(--shop-tracks); --shop-dark: var(--shop-tracks-dark); --shop-awn: var(--shop-tracks-awn); }
+[data-tone="schedule"] { --shop: var(--shop-schedule); --shop-dark: var(--shop-schedule-dark); --shop-awn: var(--shop-schedule-awn); }
 [data-tone="organizer"] { --shop: var(--shop-organizer); --shop-dark: var(--shop-organizer-dark); --shop-awn: var(--shop-organizer-awn); }
 [data-tone="faq"] { --shop: var(--shop-faq); --shop-dark: var(--shop-faq-dark); --shop-awn: var(--shop-faq-awn); }
 [data-tone="end"] { --shop: var(--shop-end); --shop-dark: var(--shop-end-dark); --shop-awn: var(--shop-end-awn); }

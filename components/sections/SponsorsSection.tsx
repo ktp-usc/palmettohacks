@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ShopFront } from "@/components/ui/shop-front";
 import { contactEmail } from "@/lib/site";
 
-// Boyd Innovation Center is the only confirmed 2027 sponsor (reqs.md). Its description
+// Boyd Innovation Center is the only 2027 sponsor so far, and not a presenting sponsor yet (reqs.md). Its description
 // copy has not been supplied, so the shop says only what is confirmed.
 const bic = { name: "Boyd Innovation Center", href: "https://boydinnovation.org", logo: "/logos/biclogo.png" };
 
@@ -22,10 +22,10 @@ export default function SponsorsSection() {
             <div className="flex h-[130px] items-center justify-center rounded-xl bg-plum p-5">
               <img src={bic.logo} alt={bic.name} className="max-h-full max-w-full object-contain" />
             </div>
-            <span className="mt-5 inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Presenting sponsor</span>
+            <span className="mt-5 inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Sponsor</span>
           </div>
           <div>
-            <p className="text-[19px] leading-[30px]">Presenting sponsor of PalmettoHacks 2027.</p>
+            <p className="text-[19px] leading-[30px]">Boyd Innovation Center is a sponsor of PalmettoHacks 2027.</p>
             <Button asChild variant="marketDark" size="market" className="mt-6 w-fit py-3 text-[17px]">
               <a href={bic.href} target="_blank" rel="noreferrer">
                 Visit boydinnovation.org
@@ -43,7 +43,8 @@ export default function SponsorsSection() {
   return (
     <ShopFront tone="sponsors" title="Our sponsors" titleId="sponsors-title">
       <p className="max-w-[836px] text-[17px] leading-[26px]">
-        PalmettoHacks is free because these teams pay for it. They&apos;ll be on site with mentors, challenges, and people who are hiring.
+        PalmettoHacks is free because these teams pay for it. They&apos;ll be on site with mentors, challenges, and people who are hiring. More sponsors to be
+        announced.
       </p>
       <div className="mt-3 grid gap-5 md:grid-cols-2 md:gap-7">
         <div className="overflow-hidden rounded-[18px] bg-cream shadow-[0_0_22px_#f2c14e8c,0_14px_22px_#1a083361]">
@@ -52,7 +53,7 @@ export default function SponsorsSection() {
             <div className="flex h-24 items-center justify-center rounded-xl bg-plum p-4">
               <img src={bic.logo} alt="" className="max-h-full max-w-full object-contain" />
             </div>
-            <span className="mt-[18px] inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Presenting sponsor</span>
+            <span className="mt-[18px] inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Sponsor</span>
             <h3 className="mt-1.5 font-display text-[28px] font-bold leading-tight">{bic.name}</h3>
             <Button variant="market" size="market" className="mt-3" onClick={() => setInside(true)}>
               Step inside

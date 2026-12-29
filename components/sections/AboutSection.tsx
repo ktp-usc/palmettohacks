@@ -1,6 +1,6 @@
+import { RegisterLink } from "@/components/street/register-link";
 import { Button } from "@/components/ui/button";
 import { ShopFront } from "@/components/ui/shop-front";
-import { registrationUrl } from "@/lib/site";
 
 const benefits = [
   { title: "Free to attend", body: "No ticket, no entry fee. Just show up.", dot: "bg-coral" },
@@ -21,11 +21,11 @@ export default function AboutSection() {
           build it into something you can demo, with mentors and food along the way.
         </p>
         <Button asChild variant="market" size="market" className="mt-8 w-fit md:mt-auto">
-          <a href={registrationUrl} target="_blank" rel="noreferrer">
+          <RegisterLink>
             Register free
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt="" src="/market/chevron.svg" className="h-3 w-1.5 max-w-none" />
-          </a>
+          </RegisterLink>
         </Button>
       </div>
       <ul className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">

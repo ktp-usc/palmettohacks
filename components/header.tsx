@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 
+import { RegisterLink } from "@/components/street/register-link";
 import { Button } from "@/components/ui/button";
-import { registrationUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { goToStop, STOPS, useWalk } from "@/lib/walk";
 
-const navLinks = STOPS.slice(0, 4); // About, Sponsors, Organizer, FAQ
+const navLinks = STOPS.slice(0, -1); // Register has its own button
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,14 +27,14 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between bg-night-2/95 px-4 min-[375px]:px-6 lg:px-12">
-      <a href="#" onClick={(e) => go(e, 0)} className="flex items-center gap-2 font-display text-[17px] font-bold text-cream min-[375px]:gap-2.5 min-[375px]:text-xl sm:text-2xl">
+    <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between bg-night-2/95 px-4 min-[430px]:px-6 lg:px-12">
+      <a href="#" onClick={(e) => go(e, 0)} className="flex items-center gap-2 font-display text-[17px] font-bold text-cream min-[430px]:gap-2.5 min-[430px]:text-xl sm:text-2xl">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/market/logo-mark.svg" alt="" className="h-5 w-4" />
+        <img src="/market/logo-mark.svg" alt="" className="h-5 w-auto translate-y-[8.5%] min-[430px]:h-7" />
         PalmettoHacks
       </a>
 
-      <nav aria-label="Main" className="hidden items-start gap-9 md:flex">
+      <nav aria-label="Main" className="hidden items-start gap-3 text-[15px] md:flex lg:gap-9 lg:text-base">
         {navLinks.map((link, i) => {
           const active = stop === i + 1;
           return (
@@ -55,11 +55,11 @@ export default function Header() {
         })}
       </nav>
 
-      <div className="flex items-center gap-1 min-[375px]:gap-3">
-        <Button asChild variant="market" size="marketSm" className="max-[374px]:px-4">
-          <a href={registrationUrl} target="_blank" rel="noreferrer">
+      <div className="flex items-center gap-1 min-[430px]:gap-3">
+        <Button asChild variant="market" size="marketSm" className="max-[374px]:px-3" onClickCapture={() => setMenuOpen(false)}>
+          <RegisterLink>
             Register
-          </a>
+          </RegisterLink>
         </Button>
         <button
           className="grid size-11 place-items-center rounded text-cream md:hidden"
