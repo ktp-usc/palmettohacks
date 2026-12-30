@@ -3,6 +3,10 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The 3D street needs room for a shop between the header and the trail; anything smaller (phones, sideways phones) gets
+   the plain stack. Keep in step with isDesktop() in lib/walk.ts. */
+@custom-variant walk { @media (min-width: 768px) and (min-height: 600px) { @slot; } }
+@custom-variant stack { @media not all and (min-width: 768px) and (min-height: 600px) { @slot; } }
 
 @theme inline {
     --radius-sm: calc(var(--radius) - 4px);
@@ -43,64 +47,79 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
-    /* PalmettoHacks brand colours */
-    --color-ph-blue: var(--ph-blue);
-    --color-ph-blue-dim: var(--ph-blue-dim);
-    --color-ph-yellow: var(--ph-yellow);
-    --color-ph-yellow-bright: var(--ph-yellow-bright);
-    --color-ph-yellow-deep: var(--ph-yellow-deep);
-    --color-ph-cta: var(--ph-cta);
-    --color-ph-cta-hover: var(--ph-cta-hover);
-    --color-ph-surface: var(--ph-surface);
-    --color-ph-surface-2: var(--ph-surface-2);
+    /* Night Market palette (tokens live in :root) */
+    --color-night: var(--night);
+    --color-night-2: var(--night-2);
+    --color-night-3: var(--night-3);
+    --color-dusk: var(--dusk);
+    --color-plum: var(--plum);
+    --color-cream: var(--cream);
+    --color-cream-2: var(--cream-2);
+    --color-mustard: var(--mustard);
+    --color-coral: var(--coral);
+    --color-teal: var(--teal);
+    --color-rose: var(--rose);
+    --color-violet: var(--violet);
+    --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+    --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+    --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root {
     --radius: 0.625rem;
-    /* Dark theme as base — the site is always dark */
-    --background: oklch(0.07 0.015 260);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.11 0.012 260);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.11 0.012 260);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.71 0.18 250);   /* palmetto blue */
-    --primary-foreground: oklch(0.08 0 0);
-    --secondary: oklch(0.18 0.01 260);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.16 0.01 260);
-    --muted-foreground: oklch(0.65 0 0);
-    --accent: oklch(0.71 0.18 250);
-    --accent-foreground: oklch(0.08 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 12%);
-    --ring: oklch(0.71 0.18 250);
-    --chart-1: oklch(0.71 0.18 250);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.09 0.012 260);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.71 0.18 250);
-    --sidebar-primary-foreground: oklch(0.08 0 0);
-    --sidebar-accent: oklch(0.16 0.01 260);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.71 0.18 250);
-    /* PalmettoHacks brand */
-    --ph-blue: #60a5fa;
-    --ph-blue-dim: rgba(96, 165, 250, 0.15);
-    /* Sampled from the official MLH trust badge so brand yellow matches it exactly. */
-    --ph-yellow: #f8b92a;
-    --ph-yellow-bright: #fbcd63;
-    --ph-yellow-deep: #d99a1b;
-    /* Primary CTA, matched to the "Hacks" blue in the wordmark. */
-    --ph-cta: var(--ph-blue);
-    --ph-cta-hover: #7cb8fb;
-    --ph-surface: rgba(255, 255, 255, 0.04);
-    --ph-surface-2: rgba(255, 255, 255, 0.08);
+    /* The site is always dark (night market). shadcn roles map onto the palette. */
+    --night: #241a52;
+    --night-2: #2a1f5e;
+    --night-3: #3e2a72;
+    --dusk: #7a4a8f;
+    --plum: #3b2358;
+    --cream: #fff6e4;
+    --cream-2: #fbefd5;
+    --mustard: #f2c14e;
+    --coral: #e8564a;
+    --teal: #6cc5b0;
+    --rose: #e07a9a;
+    --violet: #5b3f8c;
+    /* Shop colour sets, one per stop (frame, shadowed trim, awning stripe) */
+    --shop-about: #f4a28c;   --shop-about-dark: #c9705c;   --shop-about-awn: #e8564a;
+    --shop-sponsors: #6cc5b0; --shop-sponsors-dark: #3f9c86; --shop-sponsors-awn: #2d7f6b;
+    --shop-tracks: #86aee0;  --shop-tracks-dark: #4a70b5;  --shop-tracks-awn: #3f68b0;
+    --shop-schedule: #a9c76b; --shop-schedule-dark: #6f9140; --shop-schedule-awn: #64873a;
+    --shop-organizer: #f2c14e; --shop-organizer-dark: #c9972a; --shop-organizer-awn: #c9972a;
+    --shop-faq: #e07a9a;     --shop-faq-dark: #b04c6a;     --shop-faq-awn: #b04c6a;
+    --shop-end: #e8564a;     --shop-end-dark: #b8382d;     --shop-end-awn: #f2c14e;
+
+    --background: var(--night);
+    --foreground: var(--cream);
+    --card: var(--cream);
+    --card-foreground: var(--plum);
+    --popover: var(--cream);
+    --popover-foreground: var(--plum);
+    --primary: var(--mustard);
+    --primary-foreground: var(--plum);
+    --secondary: var(--night-3);
+    --secondary-foreground: var(--cream);
+    --muted: var(--night-3);
+    --muted-foreground: oklch(0.85 0.03 80);
+    --accent: var(--mustard);
+    --accent-foreground: var(--plum);
+    --destructive: var(--coral);
+    --border: oklch(1 0 0 / 15%);
+    --input: oklch(1 0 0 / 20%);
+    --ring: var(--mustard);
+    --chart-1: var(--mustard);
+    --chart-2: var(--teal);
+    --chart-3: var(--coral);
+    --chart-4: var(--violet);
+    --chart-5: var(--rose);
+    --sidebar: var(--night-2);
+    --sidebar-foreground: var(--cream);
+    --sidebar-primary: var(--mustard);
+    --sidebar-primary-foreground: var(--plum);
+    --sidebar-accent: var(--night-3);
+    --sidebar-accent-foreground: var(--cream);
+    --sidebar-border: oklch(1 0 0 / 15%);
+    --sidebar-ring: var(--mustard);
 }
 
 @layer base {
@@ -110,25 +129,20 @@
   body {
     @apply bg-background text-foreground;
     }
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
-/* MLH trust badge: glow on hover. drop-shadow follows the badge's cut-out
-   silhouette, which a box-shadow would square off. */
-#mlh-trust-badge {
-  transition: filter 220ms ease;
-}
+/* Shop colour sets: ShopFront reads --shop, --shop-dark and --shop-awn. */
+[data-tone="about"] { --shop: var(--shop-about); --shop-dark: var(--shop-about-dark); --shop-awn: var(--shop-about-awn); }
+[data-tone="sponsors"] { --shop: var(--shop-sponsors); --shop-dark: var(--shop-sponsors-dark); --shop-awn: var(--shop-sponsors-awn); }
+[data-tone="tracks"] { --shop: var(--shop-tracks); --shop-dark: var(--shop-tracks-dark); --shop-awn: var(--shop-tracks-awn); }
+[data-tone="schedule"] { --shop: var(--shop-schedule); --shop-dark: var(--shop-schedule-dark); --shop-awn: var(--shop-schedule-awn); }
+[data-tone="organizer"] { --shop: var(--shop-organizer); --shop-dark: var(--shop-organizer-dark); --shop-awn: var(--shop-organizer-awn); }
+[data-tone="faq"] { --shop: var(--shop-faq); --shop-dark: var(--shop-faq-dark); --shop-awn: var(--shop-faq-awn); }
+[data-tone="end"] { --shop: var(--shop-end); --shop-dark: var(--shop-end-dark); --shop-awn: var(--shop-end-awn); }
 
-#mlh-trust-badge:hover,
-#mlh-trust-badge:focus-visible {
-  filter: drop-shadow(0 0 10px rgba(248, 185, 42, 0.75))
-    drop-shadow(0 0 28px rgba(248, 185, 42, 0.4));
-}
+/* In the stack the page scrolls under the fixed header: keep focused controls and jump targets clear of it. */
+html { @variant stack { scroll-padding-top: 5rem; } }
 
 @media (prefers-reduced-motion: reduce) {
-  #mlh-trust-badge {
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
 }
