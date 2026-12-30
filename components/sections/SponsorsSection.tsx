@@ -65,8 +65,10 @@ export default function SponsorsSection() {
           <h3 className="font-display text-[30px] font-bold">Your shop here</h3>
           <p className="mt-3 max-w-[300px] text-[17px] leading-[25px]">Put your team in front of hundreds of USC students.</p>
           <Button asChild variant="marketOutlineDark" size="market" className="mt-8 px-6 py-3 text-[17px]">
-            <a href={`mailto:${contactEmail}`}>Get in touch</a>
+            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent("Sponsoring PalmettoHacks 2027")}`}>Get in touch</a>
           </Button>
+          {/* Shown as text too, for visitors with no email app set up */}
+          <p className="mt-3 select-all break-all text-[13px] font-medium min-[375px]:text-[15px]">{contactEmail}</p>
         </div>
       </div>
     </ShopFront>
