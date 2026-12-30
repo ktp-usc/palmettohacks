@@ -4,8 +4,8 @@ import { contactEmail } from "@/lib/site";
 const contactLinks = [
   { label: contactEmail, href: `mailto:${contactEmail}`, dot: "bg-coral", external: false },
   { label: "ktpusc.com", href: "https://ktpusc.com", dot: "bg-teal", external: true },
-  { label: "@ktpusc", href: "https://www.instagram.com/ktpusc", dot: "bg-[#b04c6a]", external: true },
-  { label: "KTP at USC", href: "https://www.linkedin.com/company/ktpusc", dot: "bg-violet", external: true },
+  { label: "@ktpusc", site: "Instagram", href: "https://www.instagram.com/ktpusc", dot: "bg-[#b04c6a]", external: true },
+  { label: "KTP at USC", site: "LinkedIn", href: "https://www.linkedin.com/company/ktpusc", dot: "bg-violet", external: true },
 ];
 
 const facts = [
@@ -53,7 +53,10 @@ export default function OrganizersSection() {
                 className="flex min-h-11 items-center gap-2.5 rounded-full bg-cream px-3.5 py-2 text-sm font-medium break-all drop-shadow-[0_3px_3px_#1a083338] outline-none transition-transform duration-150 ease-strong focus-visible:ring-2 focus-visible:ring-plum [@media(hover:hover)]:hover:-translate-y-0.5"
               >
                 <span aria-hidden className={`size-3 shrink-0 rounded-full ${c.dot}`} />
-                {c.label}
+                <span>
+                  {c.label}
+                  {c.site && <span className="sr-only"> on {c.site}</span>}
+                </span>
               </a>
             </li>
           ))}

@@ -11,7 +11,7 @@ export function Stop({ n, children }: { n: number; children: React.ReactNode }) 
       id={STOPS[n - 1].id}
       data-panel={n}
       aria-labelledby={`${STOPS[n - 1].id}-title`}
-      className="relative scroll-mt-20 px-4 py-10 walk:invisible walk:absolute walk:inset-0 walk:flex walk:items-start walk:justify-center walk:px-6 walk:py-0 walk:pt-24 walk:opacity-0"
+      className="relative px-4 py-10 walk:invisible walk:absolute walk:inset-0 walk:flex walk:items-start walk:justify-center walk:px-6 walk:py-0 walk:pt-24 walk:opacity-0"
     >
       <div className="w-full">{children}</div>
     </section>

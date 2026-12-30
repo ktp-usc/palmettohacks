@@ -70,7 +70,7 @@ export default function FaqSection() {
               const i = c * 5 + j;
               const isOpen = open === i;
               return (
-                <li key={faq.q} className="scroll-mt-20 scroll-mb-4">
+                <li key={faq.q} className="scroll-mb-4">
                   <button
                     type="button"
                     onClick={(e) => choose(i, e.currentTarget.closest("li"))}

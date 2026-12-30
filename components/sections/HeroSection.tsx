@@ -15,18 +15,19 @@ export default function HeroSection() {
       id="home"
       data-walk="hero-fit"
       aria-labelledby="home-title"
-      className="relative overflow-hidden bg-gradient-to-b from-night via-night-3 via-60% to-dusk px-6 pb-28 pt-[104px] walk:min-h-svh lg:pb-24 xl:pl-[72px] xl:pr-10"
+      className="relative overflow-hidden bg-gradient-to-b from-night via-night-3 via-60% to-dusk px-6 pb-28 pt-[104px] stack:pt-[88px] walk:min-h-svh lg:pb-24 xl:pl-[72px] xl:pr-10"
     >
       <Stars count={45} band={0.55} seed={3} />
       <img alt="" src="/market/paper-hill-1.svg" className="pointer-events-none absolute -left-5 bottom-0 h-[144px] w-[calc(100%+40px)] max-w-none" />
       <img alt="" src="/market/paper-hill-2.svg" className="pointer-events-none absolute -left-5 bottom-0 h-[81px] w-[calc(100%+40px)] max-w-none" />
 
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,760px)] xl:gap-16">
-        <div className="pt-4 xl:pt-6">
-          <h1 id="home-title" className="font-display text-[42px] font-bold leading-none text-cream min-[400px]:text-5xl sm:text-7xl lg:text-6xl xl:text-[68px] 2xl:text-[80px]">
+        {/* On small windows the buttons come right after the tagline, so Register is on the first screen of any phone. */}
+        <div className="stack:flex stack:flex-col walk:pt-4 walk:xl:pt-6">
+          <h1 id="home-title" tabIndex={-1} className="wrap-anywhere rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-mustard font-display text-[42px] font-bold leading-none text-cream stack:-order-2 min-[400px]:text-5xl sm:text-7xl lg:text-6xl xl:text-[68px] 2xl:text-[80px]">
             PalmettoHacks
           </h1>
-          <p className="mt-6 max-w-[500px] text-xl leading-8 text-cream/90 xl:text-[21px]">
+          <p className="mt-6 max-w-[500px] text-xl leading-8 text-cream/90 stack:-order-2 xl:text-[21px]">
             A hackathon for every major. Team up, pitch an idea, and build something real.
           </p>
 
@@ -50,7 +51,7 @@ export default function HeroSection() {
           <p className="mt-6 font-medium text-cream/85">Doors open in</p>
           <Countdown className="mt-2" />
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4 stack:-order-1 stack:mt-6">
             <Button asChild variant="market" size="market">
               <RegisterLink>
                 Register free

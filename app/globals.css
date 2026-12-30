@@ -140,6 +140,9 @@
 [data-tone="faq"] { --shop: var(--shop-faq); --shop-dark: var(--shop-faq-dark); --shop-awn: var(--shop-faq-awn); }
 [data-tone="end"] { --shop: var(--shop-end); --shop-dark: var(--shop-end-dark); --shop-awn: var(--shop-end-awn); }
 
+/* In the stack the page scrolls under the fixed header: keep focused controls and jump targets clear of it. */
+html { @variant stack { scroll-padding-top: 5rem; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

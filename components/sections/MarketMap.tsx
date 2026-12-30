@@ -86,7 +86,7 @@ export default function MarketMap() {
 
       <span
         className="absolute whitespace-nowrap bg-plum font-semibold text-cream"
-        style={{ left: u(240), top: u(617), borderRadius: u(14), padding: `${u(8)} ${u(14)}`, fontSize: u(15) }}
+        style={{ right: u(401), top: u(617), borderRadius: u(14), padding: `${u(8)} ${u(14)}`, fontSize: u(15) }}
       >
         You are here
       </span>

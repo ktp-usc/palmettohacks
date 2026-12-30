@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { isDesktop, jump, STOPS, stopScrollTop, useWalk } from "@/lib/walk";
+import { controls, goToStop, isDesktop, jump, STOPS, stopScrollTop, useWalk } from "@/lib/walk";
 import { frameAt, INTRO, startPose, STOP_COUNT, streetScale, travel, travelTime, viewAt, type View } from "@/lib/walk-timeline";
 
 const q = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -79,6 +79,11 @@ export function WalkEngine() {
         const on = v.panels[i];
         show(el, on, calm ? "none" : `translateY(${(1 - on) * 14}px) scale(${(0.96 + 0.04 * on) * (fit[i] ?? 1)})`);
       });
+      const arrived = jump.focus?.();
+      if (arrived && getComputedStyle(arrived).visibility === "visible") {
+        jump.focus = null;
+        arrived.focus({ preventScroll: true });
+      }
       veil.style.opacity = String(v.dim * 0.15); // the design keeps the street lit behind an open shop
 
       const st = useWalk.getState();
@@ -95,7 +100,7 @@ export function WalkEngine() {
         const t = Math.min(1, Math.max(0, (now - trip.start) / trip.ms));
         shown = target;
         render(travel(trip.from, viewAt(target), t), target);
-        if (t === 1) trip = null;
+        if (t === 1) trip = jump.focus = null;
         else raf = requestAnimationFrame(frame);
         return;
       }
@@ -170,6 +175,40 @@ export function WalkEngine() {
       raf ||= requestAnimationFrame(frame);
     };
 
+    // Every shop shares the pinned stage, so the browser cannot scroll to one from a link such as /#faq: walk there instead.
+    const openHash = () => {
+      const i = STOPS.findIndex((s) => `#${s.id}` === location.hash);
+      if (i >= 0 && isDesktop()) goToStop(i + 1);
+    };
+    // Not on reload or back: the browser puts the visitor back where they were.
+    if ((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "navigate") openHash();
+    window.addEventListener("hashchange", openHash);
+
+    // Closed shops are hidden, so Tab would skip them: past the last control of a stop, walk to the next one (Shift+Tab: the
+    // one before). After Register, Tab carries on to the footer.
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
+      // In short windows a shop's window scrolls: let Tab stop on it, so the arrow keys can scroll it.
+      document.querySelectorAll<HTMLElement>("[data-window]").forEach((el) => {
+        if (isDesktop() && el.scrollHeight > el.clientHeight + 1) {
+          el.tabIndex = 0;
+          el.setAttribute("role", "group");
+          el.setAttribute("aria-label", "Stall contents, scrollable");
+        } else ["tabindex", "role", "aria-label"].forEach((name) => el.removeAttribute(name));
+      });
+      if (!isDesktop()) return;
+      if (trip && jump.focus) return e.preventDefault(); // still walking: focus lands when the shop opens
+      const root = document.activeElement?.closest<HTMLElement>("[data-panel], [data-walk=hero]");
+      if (!root) return;
+      const all = controls(root);
+      const at = all.indexOf(document.activeElement as HTMLElement); // -1: on the title
+      const next = Number(root.dataset.panel ?? 0) + (e.shiftKey ? -1 : 1);
+      if ((e.shiftKey ? at > 0 : at !== all.length - 1) || next < 0 || next > STOP_COUNT) return;
+      e.preventDefault();
+      goToStop(next, e.shiftKey);
+    };
+    window.addEventListener("keydown", onTab);
+
     measure();
     if (isDesktop()) shown = Math.max(0, (window.scrollY - streetTop) / window.innerHeight);
     update();
@@ -193,12 +232,14 @@ export function WalkEngine() {
       else if (isDesktop()) window.scrollTo({ top: streetTop + lastP * window.innerHeight, behavior: "instant" });
       update();
       if (!isDesktop()) return;
-      trip = null;
+      trip = jump.focus = null;
       shown = target;
       render(viewAt(shown), shown);
     };
     window.addEventListener("resize", onResize);
     return () => {
+      window.removeEventListener("keydown", onTab);
+      window.removeEventListener("hashchange", openHash);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf);

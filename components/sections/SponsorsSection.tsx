@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { ShopFront } from "@/components/ui/shop-front";
@@ -13,6 +14,13 @@ const bic = { name: "Boyd Innovation Center", href: "https://boydinnovation.org"
 /* eslint-disable @next/next/no-img-element */
 export default function SponsorsSection() {
   const [inside, setInside] = useState(false);
+  const stepInside = useRef<HTMLButtonElement>(null);
+
+  // The pressed button disappears with its view, so move keyboard and screen reader focus into the new one.
+  const go = (to: boolean) => {
+    flushSync(() => setInside(to));
+    (to ? document.getElementById("sponsors-title") : stepInside.current)?.focus();
+  };
 
   if (inside) {
     return (
@@ -33,7 +41,7 @@ export default function SponsorsSection() {
             </Button>
           </div>
         </div>
-        <Button variant="marketOutlineDark" size="market" className="mt-auto w-fit py-[11px] text-[17px]" onClick={() => setInside(false)}>
+        <Button variant="marketOutlineDark" size="market" className="mt-auto w-fit py-[11px] text-[17px]" onClick={() => go(false)}>
           Back to the street
         </Button>
       </ShopFront>
@@ -55,7 +63,7 @@ export default function SponsorsSection() {
             </div>
             <span className="mt-[18px] inline-block rounded-full bg-mustard px-3 py-[5px] text-sm font-bold">Sponsor</span>
             <h3 className="mt-1.5 font-display text-[28px] font-bold leading-tight">{bic.name}</h3>
-            <Button variant="market" size="market" className="mt-3" onClick={() => setInside(true)}>
+            <Button ref={stepInside} variant="market" size="market" className="mt-3" onClick={() => go(true)}>
               Step inside
               <img alt="" src="/market/chevron.svg" className="h-3 w-1.5 max-w-none" />
             </Button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { RegisterLink } from "@/components/street/register-link";
 import { Button } from "@/components/ui/button";
@@ -11,11 +11,16 @@ const navLinks = STOPS.slice(0, -1); // Register has its own button
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const stop = useWalk((w) => w.stop);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus(); // the focused menu link is about to disappear
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
@@ -28,13 +33,20 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between bg-night-2/95 px-4 min-[430px]:px-6 lg:px-12">
-      <a href="#" onClick={(e) => go(e, 0)} className="flex items-center gap-2 font-display text-[17px] font-bold text-cream min-[430px]:gap-2.5 min-[430px]:text-xl sm:text-2xl">
+      <a
+        href="#home"
+        onClick={(e) => go(e, stop)}
+        className="absolute -top-24 left-4 rounded-b-xl bg-cream px-5 py-3 font-display font-semibold text-plum outline-none focus:top-full focus-visible:ring-4 focus-visible:ring-mustard"
+      >
+        Skip to content
+      </a>
+      <a href="#" onClick={(e) => go(e, 0)} className="flex min-h-11 min-w-0 wrap-anywhere items-center gap-2 font-display text-[17px] font-bold text-cream min-[430px]:gap-2.5 min-[430px]:text-xl sm:text-2xl md:text-xl lg:text-2xl">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/market/logo-mark.svg" alt="" className="h-5 w-auto translate-y-[8.5%] min-[430px]:h-7" />
         PalmettoHacks
       </a>
 
-      <nav aria-label="Main" className="hidden items-start gap-3 text-[15px] md:flex lg:gap-9 lg:text-base">
+      <nav aria-label="Main" className="hidden shrink-0 items-start gap-3 text-[15px] md:flex lg:gap-5 xl:gap-9 lg:text-base">
         {navLinks.map((link, i) => {
           const active = stop === i + 1;
           return (
@@ -55,13 +67,14 @@ export default function Header() {
         })}
       </nav>
 
-      <div className="flex items-center gap-1 min-[430px]:gap-3">
+      <div className="flex shrink-0 items-center gap-1 min-[430px]:gap-3">
         <Button asChild variant="market" size="marketSm" className="max-[374px]:px-3" onClickCapture={() => setMenuOpen(false)}>
           <RegisterLink>
             Register
           </RegisterLink>
         </Button>
         <button
+          ref={menuButton}
           className="grid size-11 place-items-center rounded text-cream md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
@@ -75,7 +88,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Mobile" className="absolute inset-x-0 top-full flex flex-col gap-1 bg-night-2 p-4 md:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="absolute inset-x-0 top-full flex max-h-[calc(100svh-72px)] flex-col overflow-y-auto gap-1 bg-night-2 p-4 md:hidden">
           {navLinks.map((link, i) => (
             <a key={link.id} href={`#${link.id}`} onClick={(e) => go(e, i + 1)} className="rounded-lg px-3 py-3 font-medium text-cream hover:bg-cream/10">
               {link.label}

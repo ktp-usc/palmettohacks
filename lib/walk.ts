@@ -22,7 +22,14 @@ export const useWalk = create<Walk>((set) => ({ stop: 0, lift: 0, trail: false, 
 export const isDesktop = () => window.matchMedia("(min-width: 768px) and (min-height: 600px)").matches;
 
 /** Set by a jump so the walk engine glides straight to the destination instead of walking past every stop on the way. */
-export const jump = { pending: false };
+export const jump = {
+  pending: false,
+  /** Finds what to focus on arrival. The engine calls it once the stop is visible: hidden elements cannot take focus. */
+  focus: null as (() => HTMLElement | null) | null,
+};
+
+/** The links and buttons in a stop that Tab can reach, in order. */
+export const controls = (root: Element) => [...root.querySelectorAll<HTMLElement>("a[href], button, [data-window][tabindex='0']")].filter((el) => el.getClientRects().length);
 
 /** Page scroll (px) that rests in the middle of stop i on the pinned street. */
 export function stopScrollTop(i: number) {
@@ -31,15 +38,24 @@ export function stopScrollTop(i: number) {
   return street.getBoundingClientRect().top + window.scrollY + holdCenter(i) * window.innerHeight;
 }
 
-/** Go to a stop (0 = landing map). On the street the page scrolls at once and the walk engine animates the camera there. */
-export function goToStop(i: number) {
+/**
+ * Go to a stop (0 = landing map). On the street the page scrolls at once and the walk engine animates the camera there.
+ * Focus goes along, to the stop's title, or to its last control (`atEnd`) when Shift+Tab walks backwards.
+ */
+export function goToStop(i: number, atEnd = false) {
+  const arrive = () => {
+    const root = document.querySelector(i === 0 ? "[data-walk=hero]" : `[data-panel="${i}"]`);
+    return (atEnd && root && controls(root).at(-1)) || document.getElementById(`${i === 0 ? "home" : STOPS[i - 1].id}-title`);
+  };
   if (isDesktop()) {
     const top = i === 0 ? 0 : Math.round(stopScrollTop(i));
-    if (Math.abs(top - window.scrollY) < 1) return; // already there: no scroll event would clear `pending`
+    if (Math.abs(top - window.scrollY) < 1) return arrive()?.focus({ preventScroll: true }); // already there: no scroll event would clear `pending`
     jump.pending = true;
+    jump.focus = arrive;
     return window.scrollTo({ top, behavior: "instant" });
   }
   const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+  arrive()?.focus({ preventScroll: true });
   if (i === 0) return window.scrollTo({ top: 0, behavior });
   document.getElementById(STOPS[i - 1].id)?.scrollIntoView({ behavior });
 }
